@@ -36,13 +36,13 @@ make app
 在当前机器上，真实路径是：
 
 ```text
-/Users/ming/Downloads/hidden-develop/MenuGuard/.build/release/MenuGuard.app
+MenuGuard/.build/release/MenuGuard.app
 ```
 
 其中 `.build/release` 是 SwiftPM 指向架构 release 目录的符号链接，实际 app bundle 位于：
 
 ```text
-/Users/ming/Downloads/hidden-develop/MenuGuard/.build/arm64-apple-macosx/release/MenuGuard.app
+MenuGuard/.build/arm64-apple-macosx/release/MenuGuard.app
 ```
 
 ## 运行
