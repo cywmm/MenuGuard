@@ -28,6 +28,16 @@ public enum MenuBarAssets {
     public static let iconExtension = "png"
 }
 
+public enum MenuGuardVersion {
+    public static func displayText(shortVersion: String?, buildNumber: String?) -> String {
+        guard let shortVersion, !shortVersion.isEmpty else {
+            return "版本未知"
+        }
+
+        return "版本 \(shortVersion)"
+    }
+}
+
 public struct MenuBarState {
     public let expandedLength: Double
     public private(set) var collapseLength: Double

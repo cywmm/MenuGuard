@@ -1,4 +1,5 @@
 import AppKit
+import MenuGuardCore
 
 final class SettingsWindowController: NSWindowController {
     static let shared = SettingsWindowController()
@@ -8,10 +9,11 @@ final class SettingsWindowController: NSWindowController {
     private let autoCollapseCheckbox = NSButton(checkboxWithTitle: "展开后定时折叠", target: nil, action: nil)
     private let autoCollapseDelaySlider = NSSlider(value: AppPreferences.autoCollapseDelay, minValue: 3, maxValue: 120, target: nil, action: nil)
     private let autoCollapseDelayValue = NSTextField(labelWithString: "")
+    private let versionLabel = NSTextField(labelWithString: "")
 
     private init() {
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 380, height: 230),
+            contentRect: NSRect(x: 0, y: 0, width: 380, height: 250),
             styleMask: [.titled, .closable],
             backing: .buffered,
             defer: false
@@ -56,6 +58,10 @@ final class SettingsWindowController: NSWindowController {
         stack.addArrangedSubview(keepExpandedCheckbox)
         stack.addArrangedSubview(autoCollapseCheckbox)
         stack.addArrangedSubview(row(title: "折叠延迟", slider: autoCollapseDelaySlider, valueLabel: autoCollapseDelayValue))
+        stack.addArrangedSubview(versionLabel)
+
+        versionLabel.textColor = .secondaryLabelColor
+        versionLabel.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
 
         launchAtLoginCheckbox.target = self
         launchAtLoginCheckbox.action = #selector(launchAtLoginChanged(_:))
@@ -87,6 +93,7 @@ final class SettingsWindowController: NSWindowController {
         autoCollapseCheckbox.state = AppPreferences.autoCollapseEnabled ? .on : .off
         autoCollapseDelaySlider.doubleValue = AppPreferences.autoCollapseDelay
         autoCollapseDelaySlider.isEnabled = AppPreferences.autoCollapseEnabled
+        versionLabel.stringValue = Self.versionText()
         updateValueLabels()
     }
 
@@ -114,5 +121,12 @@ final class SettingsWindowController: NSWindowController {
     @objc private func autoCollapseDelayChanged(_ sender: NSSlider) {
         AppPreferences.autoCollapseDelay = sender.doubleValue.rounded()
         refresh()
+    }
+
+    private static func versionText() -> String {
+        MenuGuardVersion.displayText(
+            shortVersion: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,
+            buildNumber: Bundle.main.infoDictionary?["CFBundleVersion"] as? String
+        )
     }
 }
