@@ -18,3 +18,8 @@ xcuserdata/
 *.log
 *.tmp
 *.swp
+
+*.app
+!Applications/
+!Applications/MenuGuard.app/
+!Applications/MenuGuard.app/**
